@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pipe Directory</title>
+<meta name="description" content="A free directory of pipe carvers, restorers, tobacco blenders, shops, vendors and makers of pipe gear. Every listing is submitted by the shop and checked by hand.">
+<meta property="og:title" content="The Pipe Directory">
+<meta property="og:description" content="Pipe carvers, restorers, blenders, shops, vendors and makers, all in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E2723'/%3E%3Cpath d='M14 22h18v10c0 7-4 12-9 12s-9-5-9-12z' fill='%23F5EBDD'/%3E%3Cpath d='M30 30c8 0 14-3 20-8l3 3c-6 7-14 10-23 10z' fill='%23F5EBDD'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly tobacconist's counter, warm and plain-spoken
+   IDEA: the shop's ledger of who's who, each maker a page in it
+   PICTURE: the shop cards themselves, under a modest briar-brown band
+   COLOUR and TYPE: briar brown, paper cream, brass for links; Playfair titles, Source Sans body
+   LAYOUT: band, search and filters, card grid, footer about the project */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF7F1,#17110E);--card:light-dark(#FFFFFF,#231915);--ink:light-dark(#2B1D16,#F2E8DC);
+--muted:light-dark(#6D5A4E,#BFAE9F);--line:light-dark(#E7DACB,#3A2B23);--band:light-dark(#3E2723,#2A1A15);
+--band-ink:#F5EBDD;--pill:light-dark(#F1E6D8,#3A2A22);--pill-ink:light-dark(#5D4037,#E8D5C0);
+--link:light-dark(#8A4B1F,#E0A96D);--btn:light-dark(#5D4037,#E0C9AE);--btn-ink:light-dark(#FBF7F1,#2A1A15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--band-ink);padding:clamp(28px,4vw,52px) 0 clamp(24px,3vw,40px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.mark{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.02em;opacity:.85;margin-bottom:14px}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--band-ink)}
+.top p.sub{margin:12px 0 0;max-width:62ch;font-size:17px;color:#E8D9C6}
+.cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn-cream{background:var(--band-ink);color:#3E2723}
+.btn-cream:hover{background:#fff}
+.count{font-size:14px;color:#E8D9C6}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr}.cta{align-items:flex-start}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="mark">
+        <svg width="34" height="22" viewBox="0 0 68 44" aria-hidden="true"><path d="M4 10h26v14c0 10-6 17-13 17S4 34 4 24z" fill="#F5EBDD"/><path d="M8 10h18v3H8z" fill="#5D4037"/><path d="M28 20c13 0 24-4 34-12l4 4C56 23 43 28 28 28z" fill="#F5EBDD"/></svg>
+        <span>pipedirectory.org</span>
+      </div>
+      <h1>The Pipe Directory</h1>
+      <p class="sub">Carvers, restorers, blenders, brick-and-mortar shops, vendors, and makers of pipe gear in wood, metal and leather. Every listing is submitted by the shop and checked by hand.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-cream" id="addTop" href="#">Add your shop</a>
+      <span class="count" id="count" aria-live="polite">Loading the directory…</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;min-height:46px;padding:0 14px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+select{min-height:46px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip span{color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.8}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted)}
+@media(min-width:900px){.tools{padding:16px 0 12px}}
+</style>
+<section class="tools" aria-label="Search and filter">
+  <div class="wrap">
+    <div class="row1">
+      <label class="search"><span class="sr">Search the directory</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search shops, places, gear" autocomplete="off">
+      </label>
+      <label><span class="sr">Sort</span>
+        <select id="sort"><option value="az">A to Z</option><option value="new">Newest</option></select>
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <p class="note" id="note" hidden></p>
+  </div>
+</section>
+
+<style>
+main{padding:24px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:22px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pill);color:var(--pill-ink)}
+.where{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.offer{margin:0;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.lk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;max-width:100%}
+.lk:hover{border-color:var(--link);color:var(--link)}
+.lk b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot a{color:var(--muted)}
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty button{margin-top:12px}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>
+    <p>No shops match that yet.</p>
+    <button class="btn btn-line" id="clear" type="button">Show everyone</button>
+  </div>
+</main>
+
+<style>
+.about{background:var(--band);color:var(--band-ink);padding:clamp(28px,4vw,48px) 0}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.about h3{font-size:22px;color:var(--band-ink);margin-bottom:8px}
+.about p{margin:0 0 10px;color:#E8D9C6;font-size:15px}
+.about a{color:var(--band-ink)}
+</style>
+<footer class="about">
+  <div class="wrap">
+    <div>
+      <h3>About this directory</h3>
+      <p>It started when Facebook began deleting "additional profiles" in December 2026 and a lot of folks in the hobby stood to lose years of followers. It's meant to outlast that: one place to find the makers, restorers and shops you didn't know about yet.</p>
+    </div>
+    <div>
+      <h3>Get listed</h3>
+      <p>Free, no catch. Fill out the <a id="addFoot" href="#">listing form</a>. Every listing is checked by hand, usually within a day. Please list only your own shop, and send the link to the ones you love.</p>
+    </div>
+    <div>
+      <h3>Questions or corrections</h3>
+      <p>Email <a href="mailto:entries@pipedirectory.org">entries@pipedirectory.org</a> to update a listing, report a problem, or suggest something. This is a project in the works, so expect it to keep improving.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const CONFIG = {
+  sheetId: '1KSurk3_eJDZw1O4hpGONGfEOefvc1qIkWtgafBSMK0I',
+  tab: 'Data',
+  formUrl: 'https://forms.gle/gDBGNpLA7PXTUWm17',
+  contact: 'entries@pipedirectory.org'
+};
+
+// Saved copy used only if the live list can't load (and in previews that block outside requests).
+const SNAPSHOT_DATE = 'December 5, 2026';
+const SNAPSHOT = [
+  ["Bishop's Pipes","Restorer","facebook.com/bishopspipes","@bishopspipes","","","Bishops Pipes","New York","",46359.89042],
+  ["come and take it pipe works","Restorer, Pipe Maker, Vendor, Vintage tobacco sales","https://www.facebook.com/share/1F3Mo4UQQz/?mibextid=wwXIfr","https://www.instagram.com/comeandtakeitpipeworks?knvt=empkdmhybzljYXBn&utm_source=qr","https://comeandtakeitpipeworks.com/","","Come and take it pipe works","Austin Texas","Restored estate pipes, vintage tins and the occasional original pipe",46360.28292],
+  ["Jdwolf Custom Tobacco Pipes LLC.","Pipe Maker","https://www.facebook.com/share/1JTh226U46/","https://www.instagram.com/jdwolfcustompipes?hvrq=c3N5eThoNHlpZ2U5","jdwolfcustompipes.com","Jdwolfcustompipes@gmail.com","Jdwolf Pipes","Columbus OH","Custom Tobacco Pipes, Tobacco Leather Accessories and more.",46359.87812],
+  ["JS Briars","Restorer, Pipe Maker","https://www.facebook.com/share/1CuNMn9TLt/?mibextid=wwXIfr","@jsbriars","www.jsbriars.com","Jason@jsbriars.com","Jason js briars simkins","Texas","Estate sales / restoration, consignment, hand made artisan pipes",46360.13565],
+  ["On the go tobacco accessories","Pipe caddies and accessories","www.facebook.com/onthegotobaccoaccessories","@onthegotobacco2025","","","","Denver Colorado","We do custom pipe caddies and much more",46359.88088],
+  ["OSTRO Pipes & Tobacco","Restorer, Tobacco sales (vintage and collectible)","https://facebook.com/ostro.pipes","","https://ebay.io/m/tluam5","TPrevette@yahoo.com","","Columbia, Missouri","I buy, clean, restore and resell tobacco pipes. Actively purchasing and selling vintage and collectible tobacco on TinBids and thru private sale.",46360.65578],
+  ["Palermo's Pipes","Restorer, Vendor","https://www.facebook.com/share/1CfuzADhEd/","https://www.instagram.com/palermos_pipes?dmpr=MXF5dW9idmV5Y2dmdA==","https://ebay.us/m/MxaHZS","Palermos.pipes@gmail.com","Palermo's Pipes","Staten Island, New York","Full restorations, cleaning, sales & trades",46359.8493]
+];
+
+// Category names in filter order, and the words that map to each.
+const CATS = ['Pipe Maker','Restorer','Blender','Vendor','Brick & Mortar','Metalwork','Leatherwork','Woodwork','Other'];
+const ALIAS = {
+  'pipe maker':'Pipe Maker','maker':'Pipe Maker','carver':'Pipe Maker','pipe carver':'Pipe Maker','carver/maker':'Pipe Maker','pipe carver / maker':'Pipe Maker','pipe carver/maker':'Pipe Maker',
+  'restorer':'Restorer',
+  'blender':'Blender','tobacco blender':'Blender',
+  'vendor':'Vendor','retailer':'Vendor','vendor/retailer':'Vendor','vendor / retailer':'Vendor','tobacconist':'Vendor','tobacconist / vendor / retailer':'Vendor',
+  'brick & mortar shop':'Brick & Mortar','brick & mortar':'Brick & Mortar','brick and mortar':'Brick & Mortar','brick and mortar shop':'Brick & Mortar','brick-and-mortar':'Brick & Mortar','b&m':'Brick & Mortar',
+  'metalwork':'Metalwork','tool maker':'Metalwork',
+  'leatherwork':'Leatherwork',
+  'woodwork':'Woodwork'
+};
+
+const $ = id => document.getElementById(id);
+const state = { all: [], cat: 'All', q: '', sort: 'az' };
+
+$('addTop').href = CONFIG.formUrl;
+$('addFoot').href = CONFIG.formUrl;
+
+// Split on commas that aren't inside parentheses: "Metalwork (tampers, knives, etc...)" stays whole.
+function splitTypes(s) {
+  const out = []; let cur = '', depth = 0;
+  for (const ch of String(s || '')) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map(t => t.trim()).filter(Boolean);
+}
+
+function parseTypes(s) {
+  const cats = new Set(), tags = [];
+  for (const tok of splitTypes(s)) {
+    const key = tok.replace(/\([^)]*\)/g, '').trim().toLowerCase();
+    const cat = ALIAS[key];
+    if (cat) { if (!cats.has(cat)) tags.push(cat); cats.add(cat); }
+    else { cats.add('Other'); tags.push(tok); }
+  }
+  return { cats, tags };
+}
+
+// Links: only http(s) web addresses, mailto for emails. Anything else is shown as text.
+function webUrl(raw) {
+  let s = String(raw || '').trim();
+  if (!s || /\s/.test(s)) return '';
+  if (!/^https?:\/\//i.test(s)) {
+    if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(s)) s = 'https://' + s; else return '';
+  }
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; }
+}
+function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function isEmail(s) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(s || '').trim()); }
+function instaLink(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  if (/instagram\.com\//i.test(s)) { const u = webUrl(s); return u ? { href: u, label: 'Instagram' } : null; }
+  const h = s.replace(/^@/, '');
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) return null;
+  return { href: 'https://www.instagram.com/' + h, label: '@' + h };
+}
+
+// Dates: the sheet may send a Date, "Date(y,m,d,...)" text, or a spreadsheet serial number.
+function toDate(v) {
+  if (v instanceof Date) return v;
+  if (typeof v === 'number') return new Date(Math.round((v - 25569) * 86400000));
+  const m = /^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)$/.exec(String(v || ''));
+  if (m) return new Date(Date.UTC(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)));
+  return null;
+}
+function fmtDate(d) {
+  if (!d || isNaN(d)) return '';
+  const p = n => String(n).padStart(2, '0');
+  return p(d.getUTCMonth() + 1) + '/' + p(d.getUTCDate()) + '/' + d.getUTCFullYear();
+}
+
+function toListing(r) {
+  const cell = i => (r[i] === null || r[i] === undefined) ? '' : r[i];
+  const name = String(cell(0)).trim();
+  if (!name) return null;
+  const { cats, tags } = parseTypes(cell(1));
+  const L = {
+    name, cats, tags,
+    facebook: webUrl(cell(2)),
+    insta: instaLink(cell(3)),
+    site: webUrl(cell(4)),
+    contact: String(cell(5)).trim(),
+    formerly: String(cell(6)).trim(),
+    where: String(cell(7)).trim(),
+    offer: String(cell(8)).trim(),
+    date: toDate(cell(9))
+  };
+  L.text = [L.name, L.tags.join(' '), L.where, L.offer, L.formerly].join(' ').toLowerCase();
+  return L;
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function linkBtn(href, label) {
+  const a = el('a', 'lk');
+  a.href = href;
+  if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  a.appendChild(el('b', '', label));
+  return a;
+}
+
+function card(L) {
+  const c = el('article', 'card');
+  c.appendChild(el('h2', '', L.name));
+  if (L.tags.length) {
+    const t = el('div', 'tags');
+    L.tags.forEach(x => t.appendChild(el('span', 'tag', x)));
+    c.appendChild(t);
+  }
+  if (L.where) {
+    const w = el('div', 'where');
+    w.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    w.appendChild(el('span', '', L.where));
+    c.appendChild(w);
+  }
+  if (L.offer) c.appendChild(el('p', 'offer', L.offer));
+  const links = el('div', 'links');
+  if (L.facebook) links.appendChild(linkBtn(L.facebook, 'Facebook'));
+  if (L.insta) links.appendChild(linkBtn(L.insta.href, L.insta.label));
+  if (L.site) links.appendChild(linkBtn(L.site, domainOf(L.site) || 'Website'));
+  if (L.contact) {
+    if (isEmail(L.contact)) links.appendChild(linkBtn('mailto:' + L.contact.trim(), 'Email'));
+    else { const u = webUrl(L.contact); if (u) links.appendChild(linkBtn(u, 'Newsletter')); }
+  }
+  if (links.children.length) c.appendChild(links);
+  const f = el('div', 'foot');
+  const formerly = L.formerly && L.formerly.toLowerCase() !== L.name.toLowerCase() ? 'Formerly on Facebook as ' + L.formerly : (L.date ? 'Updated ' + fmtDate(L.date) : '');
+  f.appendChild(el('span', '', formerly));
+  const rep = el('a', '', 'Report');
+  rep.href = 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent('Report: ' + L.name);
+  f.appendChild(rep);
+  c.appendChild(f);
+  return c;
+}
+
+function renderChips() {
+  const counts = {};
+  state.all.forEach(L => L.cats.forEach(k => counts[k] = (counts[k] || 0) + 1));
+  const box = $('chips');
+  box.textContent = '';
+  ['All'].concat(CATS.filter(k => counts[k])).forEach(k => {
+    const b = el('button', 'chip', k);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(state.cat === k));
+    b.appendChild(el('span', '', String(k === 'All' ? state.all.length : counts[k])));
+    b.addEventListener('click', () => { state.cat = k; renderChips(); render(); });
+    box.appendChild(b);
+  });
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  let list = state.all.filter(L => (state.cat === 'All' || L.cats.has(state.cat)) && (!q || q.split(/\s+/).every(w => L.text.includes(w))));
+  if (state.sort === 'new') list.sort((a, b) => (b.date || 0) - (a.date || 0));
+  else list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  const grid = $('grid');
+  grid.textContent = '';
+  list.forEach(L => grid.appendChild(card(L)));
+  $('empty').hidden = list.length > 0;
+  const n = state.all.length;
+  $('count').textContent = n + (n === 1 ? ' shop listed' : ' shops listed');
+}
+
+function useRows(rows, fromSnapshot) {
+  state.all = rows.map(toListing).filter(Boolean);
+  const note = $('note');
+  if (fromSnapshot) {
+    note.hidden = false;
+    note.textContent = "Showing a saved copy of the list from " + SNAPSHOT_DATE + ". The live list couldn't load; try reloading in a minute.";
+  } else note.hidden = true;
+  renderChips();
+  render();
+}
+
+// Live data from the Google Sheet, loaded as JSONP so no cross-site fetch permission is needed.
+function loadLive() {
+  return new Promise((resolve, reject) => {
+    const cb = 'pipeDirData' + Date.now();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 10000);
+    function done() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); }
+    window[cb] = res => {
+      done();
+      if (res && res.status === 'ok' && res.table) {
+        resolve((res.table.rows || []).map(r => (r.c || []).map(c => c ? (c.v !== null && c.v !== undefined ? c.v : (c.f || '')) : '')));
+      } else reject(new Error('bad response'));
+    };
+    s.onerror = () => { done(); reject(new Error('load failed')); };
+    s.src = 'https://docs.google.com/spreadsheets/d/' + CONFIG.sheetId + '/gviz/tq?tqx=out:json;responseHandler:' + cb +
+      '&sheet=' + encodeURIComponent(CONFIG.tab) + '&headers=0&_=' + Date.now();
+    document.head.appendChild(s);
+  });
+}
+
+$('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('clear').addEventListener('click', () => { state.q = ''; state.cat = 'All'; $('q').value = ''; renderChips(); render(); });
+
+loadLive().then(rows => useRows(rows, false)).catch(() => useRows(SNAPSHOT, true));
+}
+</script>
+</body>
+</html>
