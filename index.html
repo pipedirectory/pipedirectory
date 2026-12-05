@@ -120,7 +120,8 @@ select{min-height:46px;padding:0 12px;border-radius:999px;border:1px solid var(-
 </section>
 
 <style>
-main{padding:24px 0 48px}
+body{display:flex;flex-direction:column;min-height:100vh}
+main{padding:24px 0 48px;flex:1 0 auto;width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
 .card h2{font-size:22px;overflow-wrap:anywhere}
@@ -143,15 +144,16 @@ main{padding:24px 0 48px}
 .empty{text-align:center;padding:48px 16px;color:var(--muted)}
 .empty button{margin-top:12px}
 .btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.grid.list{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.grid.list{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;column-gap:24px;row-gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+@supports not (grid-template-columns:subgrid){.item{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.6fr);column-gap:24px}}
 .item:first-child{border-top:0}
 .item h2{font-size:18px;overflow-wrap:anywhere}
 .item .kinds{font-size:13px;color:var(--muted);margin-top:2px}
 .item .where{font-size:14px}
 .item .links{margin:0;padding:0;justify-content:flex-end;gap:6px}
 .item .lk{min-height:36px;padding:0 10px;font-size:13px}
-@media(max-width:700px){.item{grid-template-columns:1fr;gap:6px}.item .links{justify-content:flex-start}}
+@media(max-width:700px){.grid.list{grid-template-columns:1fr}.item{grid-template-columns:1fr;row-gap:6px}.item .links{justify-content:flex-start}}
 </style>
 <main class="wrap">
   <div class="grid" id="grid" aria-live="polite"></div>
