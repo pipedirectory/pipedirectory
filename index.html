@@ -130,6 +130,12 @@ main{padding:24px 0 48px}
 .lk b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
 .foot a{color:var(--muted)}
+.acts{display:inline-flex;gap:14px;align-items:center}
+.share{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.share:hover,.foot a:hover{color:var(--link)}
+.card,.item{scroll-margin:120px}
+.card.hl{box-shadow:0 0 0 3px var(--link)}
+.item.hl{box-shadow:inset 0 0 0 3px var(--link)}
 .empty{text-align:center;padding:48px 16px;color:var(--muted)}
 .empty button{margin-top:12px}
 .btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -327,6 +333,7 @@ function item(L) {
   r.appendChild(main);
   r.appendChild(el('div', 'where', L.where));
   r.appendChild(linkRow(L));
+  r.id = 'shop-' + L.slug;
   return r;
 }
 
@@ -350,11 +357,71 @@ function card(L) {
   const f = el('div', 'foot');
   const formerly = L.formerly && L.formerly.toLowerCase() !== L.name.toLowerCase() ? 'Formerly on Facebook as ' + L.formerly : (L.date ? 'Updated ' + fmtDate(L.date) : '');
   f.appendChild(el('span', '', formerly));
+  const acts = el('span', 'acts');
+  const share = el('button', 'share', 'Share');
+  share.type = 'button';
+  share.setAttribute('aria-label', 'Share a link to ' + L.name);
+  share.addEventListener('click', () => shareListing(L, share));
+  acts.appendChild(share);
   const rep = el('a', '', 'Report');
   rep.href = 'mailto:' + CONFIG.contact + '?subject=' + encodeURIComponent('Report: ' + L.name);
-  f.appendChild(rep);
+  acts.appendChild(rep);
+  f.appendChild(acts);
   c.appendChild(f);
+  c.id = 'shop-' + L.slug;
   return c;
+}
+
+// Share links: pipedirectory.org/#js-briars opens the directory on that shop.
+function slugify(s) {
+  return String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'shop';
+}
+function shopUrl(L) { return location.origin + location.pathname + '#' + L.slug; }
+function flash(btn, text) {
+  const old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.textContent = text;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = old; }, 2200);
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); ok ? resolve() : reject(new Error('copy failed'));
+  });
+}
+function shareListing(L, btn) {
+  const url = shopUrl(L);
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    navigator.share({ title: L.name + ' · The Pipe Directory', url }).catch(() => {});
+    return;
+  }
+  copyText(url).then(() => flash(btn, 'Link copied'), () => {
+    history.replaceState(null, '', '#' + L.slug);
+    flash(btn, 'Link is in the address bar');
+  });
+}
+function openHash() {
+  const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+  if (!slug) return;
+  const L = state.all.find(x => x.slug === slug);
+  if (!L) return;
+  let target = document.getElementById('shop-' + slug);
+  if (!target) {
+    state.cat = 'All'; state.q = ''; $('q').value = '';
+    renderChips(); render();
+    target = document.getElementById('shop-' + slug);
+  }
+  if (!target) return;
+  target.classList.add('hl');
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
 }
 
 function renderChips() {
@@ -389,6 +456,12 @@ function render() {
 
 function useRows(rows, fromSnapshot) {
   state.all = rows.map(toListing).filter(Boolean);
+  const seen = {};
+  state.all.forEach(L => {
+    const base = slugify(L.name);
+    seen[base] = (seen[base] || 0) + 1;
+    L.slug = seen[base] > 1 ? base + '-' + seen[base] : base;
+  });
   const note = $('note');
   if (fromSnapshot) {
     note.hidden = false;
@@ -396,7 +469,9 @@ function useRows(rows, fromSnapshot) {
   } else note.hidden = true;
   renderChips();
   render();
+  openHash();
 }
+window.addEventListener('hashchange', openHash);
 
 // Live data from the Google Sheet, loaded as JSONP so no cross-site fetch permission is needed.
 function loadLive() {
