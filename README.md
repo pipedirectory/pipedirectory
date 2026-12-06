@@ -1,6 +1,6 @@
 # The Pipe Directory
 
-A free directory of pipe carvers, restorers, tobacco blenders, brick-and-mortar shops, vendors, and makers of pipe gear in wood, metal and leather.
+A free directory of pipe carvers, restorers, tobacco blenders, brick-and-mortar shops, vendors, pipe clubs, and makers of pipe gear in wood, metal and leather.
 
 **[pipedirectory.org](https://pipedirectory.org)** · [Add your shop](https://pipedirectory.org/add/) · entries@pipedirectory.org
 

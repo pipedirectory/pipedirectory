@@ -20,13 +20,14 @@ const SNAPSHOT = [
 ];
 
 // Category names in filter order, and the words that map to each.
-const CATS = ['Pipe Maker','Restorer','Blender','Vendor','Brick & Mortar','Metalwork','Leatherwork','Woodwork','Other'];
+const CATS = ['Pipe Maker','Restorer','Blender','Vendor','Brick & Mortar','Pipe Club','Metalwork','Leatherwork','Woodwork','Other'];
 const ALIAS = {
   'pipe maker':'Pipe Maker','maker':'Pipe Maker','carver':'Pipe Maker','pipe carver':'Pipe Maker','carver/maker':'Pipe Maker','pipe carver / maker':'Pipe Maker','pipe carver/maker':'Pipe Maker',
   'restorer':'Restorer',
   'blender':'Blender','tobacco blender':'Blender',
   'vendor':'Vendor','retailer':'Vendor','vendor/retailer':'Vendor','vendor / retailer':'Vendor','tobacconist':'Vendor','tobacconist / vendor / retailer':'Vendor',
   'brick & mortar shop':'Brick & Mortar','brick & mortar':'Brick & Mortar','brick and mortar':'Brick & Mortar','brick and mortar shop':'Brick & Mortar','brick-and-mortar':'Brick & Mortar','b&m':'Brick & Mortar',
+  'pipe club':'Pipe Club','club':'Pipe Club','pipe clubs':'Pipe Club','pipe club / society':'Pipe Club','pipe society':'Pipe Club','pipe smoking club':'Pipe Club',
   'metalwork':'Metalwork','tool maker':'Metalwork',
   'leatherwork':'Leatherwork',
   'woodwork':'Woodwork'
