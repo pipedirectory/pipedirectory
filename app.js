@@ -8,15 +8,29 @@ const CONFIG = {
 };
 
 // Saved copy used only if the live list can't load (and in previews that block outside requests).
-const SNAPSHOT_DATE = 'December 5, 2026';
+// Public emails are left out on purpose: this file and its history are permanent.
+const SNAPSHOT_DATE = 'December 22, 2026';
 const SNAPSHOT = [
   ["Bishop's Pipes","Restorer","facebook.com/bishopspipes","@bishopspipes","","","Bishops Pipes","New York","",46359.89042],
-  ["come and take it pipe works","Restorer, Pipe Maker, Vendor, Vintage tobacco sales","https://www.facebook.com/share/1F3Mo4UQQz/?mibextid=wwXIfr","https://www.instagram.com/comeandtakeitpipeworks?knvt=empkdmhybzljYXBn&utm_source=qr","https://comeandtakeitpipeworks.com/","","Come and take it pipe works","Austin Texas","Restored estate pipes, vintage tins and the occasional original pipe",46360.28292],
-  ["Jdwolf Custom Tobacco Pipes LLC.","Pipe Maker","https://www.facebook.com/share/1JTh226U46/","https://www.instagram.com/jdwolfcustompipes?hvrq=c3N5eThoNHlpZ2U5","jdwolfcustompipes.com","Jdwolfcustompipes@gmail.com","Jdwolf Pipes","Columbus OH","Custom Tobacco Pipes, Tobacco Leather Accessories and more.",46359.87812],
-  ["JS Briars","Restorer, Pipe Maker","https://www.facebook.com/share/1CuNMn9TLt/?mibextid=wwXIfr","@jsbriars","www.jsbriars.com","Jason@jsbriars.com","Jason js briars simkins","Texas","Estate sales / restoration, consignment, hand made artisan pipes",46360.13565],
+  ["come and take it pipe works","Restorer, Pipe Maker, Vendor, Vintage tobacco sales","https://www.facebook.com/share/1F3Mo4UQQz/","https://www.instagram.com/comeandtakeitpipeworks","https://comeandtakeitpipeworks.com/","","Come and take it pipe works","Austin Texas","Restored estate pipes, vintage tins and the occasional original pipe",46360.28292],
+  ["Grandalf Pipes","Restorer, Vendor","https://www.facebook.com/grandalfpipes","@grandalfpipes","https://www.ebay.com/str/grandalfpipes","","Grandalf Pipes","Prineville, Oregon","Sale of new and restored estate pipes, pipe restoration and repair services, consignment, and trades.",46361.94424],
+  ["Gum Leaf Pipes","Pipe Maker, Woodwork (tampers, caddies, etc...)","https://www.facebook.com/profile.php?id=61583457411757","gumleafpipes.au","https://gumleafpipes.au","","Ghostrider","Melbourne Australia","Pipes and tamper",46372.8526],
+  ["Heritage Pipe Shop","Restorer, Vendor","https://www.facebook.com/share/14xqBpvxE5d/","@heritagepipeshop","https://www.heritagepipeshop.com","","","","Specializing in restored estate, unsmoked, and artisan pipes, and proud to be the U.S. home of Worobiec pipes.",46361.72923],
+  ["Jdwolf Custom Tobacco Pipes LLC.","Pipe Maker","https://www.facebook.com/share/1JTh226U46/","https://www.instagram.com/jdwolfcustompipes","jdwolfcustompipes.com","","Jdwolf Pipes","Columbus OH","Custom Tobacco Pipes, Tobacco Leather Accessories and more.",46359.87812],
+  ["JS Briars","Restorer, Pipe Maker","https://www.facebook.com/share/1CuNMn9TLt/","@jsbriars","www.jsbriars.com","","Jason js briars simkins","Texas","Estate sales / restoration, consignment, hand made artisan pipes",46360.13565],
+  ["Julieta Pipes, LLC","Vendor","https://www.facebook.com/julietapipes","@julieta.pipes","https://julietapipes.com","","","San Antonio, Texas, USA","A curated selection of new, estate and artisan briar and meerschaum pipes from around the world, celebrating artistry, heritage and craftsmanship.",46361.61742],
+  ["Lowland Briar","Restorer, Vendor","","","https://www.lowlandbriar.com","","","Hoofddorp, The Netherlands","Restoration, Restored and New old Stock",46373.35375],
+  ["MadPipes","Pipe Maker, Restorer, Vendor","","@mad_pipes","https://madpipesllc.com/","","Richard Matthew Madley","Memphis, IN","Artisan pipe maker. And full time pipe restoration.",46361.7775],
+  ["MainelyPipes","Restorer, Vendor","https://www.facebook.com/MainelyPipes","","https://ebay.com/usr/mainelypipes","","","","Estate restoration",46361.70523],
+  ["NebraskaPeteGeek","Restorer, Restoration blogger","","","https://scimansays1787.com","","","Plattsmouth, Nebraska","Estate restorations, restoration commissions",46362.80415],
   ["On the go tobacco accessories","Pipe caddies and accessories","www.facebook.com/onthegotobaccoaccessories","@onthegotobacco2025","","","","Denver Colorado","We do custom pipe caddies and much more",46359.88088],
-  ["OSTRO Pipes & Tobacco","Restorer, Tobacco sales (vintage and collectible)","https://facebook.com/ostro.pipes","","https://ebay.io/m/tluam5","TPrevette@yahoo.com","","Columbia, Missouri","I buy, clean, restore and resell tobacco pipes. Actively purchasing and selling vintage and collectible tobacco on TinBids and thru private sale.",46360.65578],
-  ["Palermo's Pipes","Restorer, Vendor","https://www.facebook.com/share/1CfuzADhEd/","https://www.instagram.com/palermos_pipes?dmpr=MXF5dW9idmV5Y2dmdA==","https://ebay.us/m/MxaHZS","Palermos.pipes@gmail.com","Palermo's Pipes","Staten Island, New York","Full restorations, cleaning, sales & trades",46359.8493]
+  ["OSTRO Pipes & Tobacco","Restorer, Tobacco sales (vintage and collectible)","https://facebook.com/ostro.pipes","","https://ebay.io/m/tluam5","","","Columbia, Missouri","I buy, clean, restore and resell tobacco pipes. Actively purchasing and selling vintage and collectible tobacco on TinBids and thru private sale.",46360.65578],
+  ["Palermo's Pipes","Restorer, Vendor","https://www.facebook.com/share/1CfuzADhEd/","https://www.instagram.com/palermos_pipes","https://ebay.us/m/MxaHZS","","Palermo's Pipes","Staten Island, New York","Full restorations, cleaning, sales & trades",46359.8493],
+  ["Redeemed Pipes","Vendor","https://www.facebook.com/redeemedestatepipes","@redeemedpipes","https://www.redeemedpipes.com","","","Gainesville, GA","BUY/SELL/TRADE Estate Pipes and Tobacco, also take on consignments. Specializing in Artisan pipes, but handle it all!",46361.62728],
+  ["SederCraft Tobacco Pipes","Pipe Maker","https://www.facebook.com/KraigSeder","@kraigseder","https://sedercraft.com/","","","Sonora, California","",46363.51448],
+  ["The Blind Briar’s Ember","Restorer, Vendor","https://www.facebook.com/theblindbriarsember","@theblindbriarsember","https://www.theblindbriarsember.com/","","","Springfield, IL","We specialize in artisan pipes from independent pipemakers worldwide, restored estate pipes, professional pipe restoration, handcrafted racks, tampers, and accessories.",46365.64431],
+  ["The Happy Piper","Brick and Mortar","","","https://www.happypiperstore.com","","","Janesville Wisconsin","",46361.91363],
+  ["The Small Manor Piper","Pipe Maker, Restorer, Vendor","","","https://www.thesmallmanorpiper.com","","","Ocala, Florida","Estate restorations & Sales",46362.11217]
 ];
 
 // Category names in filter order, and the words that map to each.
