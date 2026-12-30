@@ -34,7 +34,7 @@ const SNAPSHOT = [
 ];
 
 // Category names in filter order, and the words that map to each.
-const CATS = ['Pipe Maker','Restorer','Blender','Vendor','Brick & Mortar','Pipe Club','Metalwork','Leatherwork','Woodwork','Other'];
+const CATS = ['Pipe Maker','Restorer','Blender','Vendor','Brick & Mortar','Pipe Club','Content Creator','Metalwork','Leatherwork','Woodwork','Other'];
 const ALIAS = {
   'pipe maker':'Pipe Maker','maker':'Pipe Maker','carver':'Pipe Maker','pipe carver':'Pipe Maker','carver/maker':'Pipe Maker','pipe carver / maker':'Pipe Maker','pipe carver/maker':'Pipe Maker',
   'restorer':'Restorer',
@@ -42,6 +42,7 @@ const ALIAS = {
   'vendor':'Vendor','retailer':'Vendor','vendor/retailer':'Vendor','vendor / retailer':'Vendor','tobacconist':'Vendor','tobacconist / vendor / retailer':'Vendor',
   'brick & mortar shop':'Brick & Mortar','brick & mortar':'Brick & Mortar','brick and mortar':'Brick & Mortar','brick and mortar shop':'Brick & Mortar','brick-and-mortar':'Brick & Mortar','b&m':'Brick & Mortar',
   'pipe club':'Pipe Club','club':'Pipe Club','pipe clubs':'Pipe Club','pipe club / society':'Pipe Club','pipe society':'Pipe Club','pipe smoking club':'Pipe Club',
+  'content creator':'Content Creator','content creators':'Content Creator','creator':'Content Creator','influencer':'Content Creator',
   'metalwork':'Metalwork','tool maker':'Metalwork',
   'leatherwork':'Leatherwork',
   'woodwork':'Woodwork'
@@ -65,11 +66,14 @@ function splitTypes(s) {
   return out.map(t => t.trim()).filter(Boolean);
 }
 
+// Typed-in answers like "Restoration blogger" or "YouTube channel" count as creators.
+const CREATOR = /\b(blog|blogs|blogger|blogging|vlog|vlogger|you ?tube|you ?tuber|podcasts?|podcaster|content creat(or|ors|ion))\b/i;
+
 function parseTypes(s) {
   const cats = new Set(), tags = [];
   for (const tok of splitTypes(s)) {
     const key = tok.replace(/\([^)]*\)/g, '').trim().toLowerCase();
-    const cat = ALIAS[key];
+    const cat = ALIAS[key] || (CREATOR.test(key) ? 'Content Creator' : undefined);
     if (cat) { if (!cats.has(cat)) tags.push(cat); cats.add(cat); }
     else { cats.add('Other'); tags.push(tok); }
   }
