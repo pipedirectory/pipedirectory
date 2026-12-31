@@ -91,14 +91,50 @@ function webUrl(raw) {
 }
 function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 function isEmail(s) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(s || '').trim()); }
+// Instagram answers come in as @handles, bare handles or pasted links (often with
+// tracking codes). All of them become the same clean profile link.
 function instaLink(raw) {
   const s = String(raw || '').trim();
   if (!s) return null;
-  if (/instagram\.com\//i.test(s)) { const u = webUrl(s); return u ? { href: u, label: 'Instagram' } : null; }
-  const h = s.replace(/^@/, '');
+  const isUrl = /instagram\.com\//i.test(s);
+  let h = isUrl ? '' : s.replace(/^@/, '').replace(/\/+$/, '');
+  if (isUrl) {
+    const u = webUrl(s);
+    if (!u) return null;
+    const parts = new URL(u).pathname.split('/').filter(Boolean);
+    if (parts.length !== 1) return { href: u, handle: '' }; // a post or story, not a profile
+    h = parts[0].replace(/^@/, '');
+  }
   if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) return null;
-  return { href: 'https://www.instagram.com/' + h, label: '@' + h };
+  return { href: 'https://www.instagram.com/' + h + '/', handle: '@' + h };
 }
+
+// Website buttons show the shop's domain, or the marketplace's proper name.
+function siteLabel(url) {
+  const d = domainOf(url);
+  if (/(^|\.)ebay\.[a-z.]+$/.test(d)) return 'eBay';
+  if (/(^|\.)etsy\.com$/.test(d)) return 'Etsy';
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(d)) return 'YouTube';
+  return d || 'Website';
+}
+
+// Locations: "Austin Texas" and "Columbus OH" get their missing comma. The words
+// themselves are never changed, since IN, CA or DE can also be a country.
+const STATES = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming' };
+const PLACES = Object.values(STATES).concat(['Australia','Austria','Belgium','Brazil','Bulgaria','Canada','China','Croatia','Czech Republic','Denmark','England','Finland','France','Germany','Greece','Hungary','Indonesia','Ireland','Israel','Italy','Japan','Moldova','Netherlands','New Zealand','Northern Ireland','Norway','Poland','Portugal','Romania','Russia','Scotland','Serbia','Slovakia','Slovenia','South Africa','South Korea','Spain','Sweden','Switzerland','Taiwan','Turkey','Ukraine','United Kingdom','Vietnam','Wales']);
+const WHOLE = new RegExp('^(' + PLACES.join('|') + ')$', 'i');
+const NO_COMMA_ABBR = new RegExp('^(.*[A-Za-z.]) (' + Object.keys(STATES).join('|') + '|DC|USA|UK)$');
+const NOT_A_CITY = /(^|\s)(north|south|east|west|northern|southern|eastern|western|central|upstate|upper|lower|rural|new|the|of|in|near|and|or|&)$/i;
+function placeText(raw) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (s.includes(',') || WHOLE.test(s)) return s;
+  // Longest place name first, so "Wheeling West Virginia" splits before "West".
+  const m = NO_COMMA_ABBR.exec(s) || PLACES.filter(p => s.toLowerCase().endsWith(' ' + p.toLowerCase()))
+    .sort((a, b) => b.length - a.length).slice(0, 1).map(p => [s, s.slice(0, -p.length - 1), s.slice(-p.length)])[0];
+  return m && !NOT_A_CITY.test(m[1]) ? m[1] + ', ' + m[2] : s;
+}
+// Lets a search for "Texas" find "Dallas, TX".
+function stateNames(where) { return (where.match(/\b[A-Z]{2}\b/g) || []).map(a => STATES[a] || '').join(' '); }
 
 // Dates: the sheet may send a Date, "Date(y,m,d,...)" text, or a spreadsheet serial number.
 function toDate(v) {
@@ -126,11 +162,11 @@ function toListing(r) {
     site: webUrl(cell(4)),
     contact: String(cell(5)).trim(),
     formerly: String(cell(6)).trim(),
-    where: String(cell(7)).trim(),
+    where: placeText(cell(7)),
     offer: String(cell(8)).trim(),
     date: toDate(cell(9))
   };
-  L.text = [L.name, L.tags.join(' '), L.where, L.offer, L.formerly].join(' ').toLowerCase();
+  L.text = [L.name, L.tags.join(' '), L.where, stateNames(L.where), L.offer, L.formerly, L.insta ? L.insta.handle : ''].join(' ').toLowerCase();
   return L;
 }
 
@@ -151,8 +187,12 @@ function linkBtn(href, label) {
 function linkRow(L) {
   const links = el('div', 'links');
   if (L.facebook) links.appendChild(linkBtn(L.facebook, 'Facebook'));
-  if (L.insta) links.appendChild(linkBtn(L.insta.href, L.insta.label));
-  if (L.site) links.appendChild(linkBtn(L.site, domainOf(L.site) || 'Website'));
+  if (L.insta) {
+    const b = linkBtn(L.insta.href, 'Instagram');
+    if (L.insta.handle) b.title = L.insta.handle;
+    links.appendChild(b);
+  }
+  if (L.site) links.appendChild(linkBtn(L.site, siteLabel(L.site)));
   if (L.contact) {
     if (isEmail(L.contact)) links.appendChild(linkBtn('mailto:' + L.contact.trim(), 'Email'));
     else { const u = webUrl(L.contact); if (u) links.appendChild(linkBtn(u, 'Newsletter')); }
