@@ -315,11 +315,14 @@ function renderChips() {
   });
 }
 
+// A to Z skips a leading "The", so The Happy Piper files under H.
+function sortName(L) { return L.name.replace(/^the\s+(?=\S)/i, ''); }
+
 function render() {
   const q = state.q.trim().toLowerCase();
   let list = state.all.filter(L => (state.cat === 'All' || L.cats.has(state.cat)) && (!q || q.split(/\s+/).every(w => L.text.includes(w))));
   if (state.sort === 'new') list.sort((a, b) => (b.date || 0) - (a.date || 0));
-  else list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  else list.sort((a, b) => sortName(a).localeCompare(sortName(b), undefined, { sensitivity: 'base' }));
   const grid = $('grid');
   grid.textContent = '';
   const compact = state.view === 'list';
